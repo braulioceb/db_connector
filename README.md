@@ -24,6 +24,7 @@ proyect_name/
 ├── README.md    # Readme.md 
 ├── setup.py    # file  
 ├── LICENSE    # License
+├── MANIFEST.in    # file to pack non python files
 ├── requirements.yml    # file of dependencies
 └── pyproject.toml    # packaging config
 
