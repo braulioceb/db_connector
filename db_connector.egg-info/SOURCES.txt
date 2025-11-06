@@ -1,0 +1,13 @@
+LICENSE
+MANIFEST.in
+README.md
+pyproject.toml
+setup.cfg
+setup.py
+db_connector.egg-info/PKG-INFO
+db_connector.egg-info/SOURCES.txt
+db_connector.egg-info/dependency_links.txt
+db_connector.egg-info/requires.txt
+db_connector.egg-info/top_level.txt
+src/db-connector/__init__.py
+src/db-connector/connector.py
