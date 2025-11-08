@@ -21,20 +21,23 @@ PROJECT STRUCTURE
 -----------------
 ```
 db-connector/
-├── src/
-│    ├── db-connector/
-│    │   ├── __init__.py
-│    └────── connector.py
-├── test/
-│   ├── .env
-│   └── test_connector.py
-├── LICENSE
-├── README.md
-├── MANIFEST.in
-├── pyproject.toml
-├── setup.cfg
-├── setup.py
-└── test.yml
+├── db_connector.egg-info    <- Distribution's Metada   
+├── dist                     <- Contains distributions files (.tar.gz)
+├── src/                     <- code sources
+│    ├── db-connector/       <- packaged code
+│    │   ├── __init__.py     <- Configuration file for recognizing the folder as a module
+│    └────── connector.py    <- python code
+├── test/                    <- test folder 
+│   ├── .env                 <- enviroment configuration 
+│   └── test_connector.py    <- test notebook
+├── LICENSE                  <- license example
+├── README.md                <- General repository documentation 
+├── MANIFEST.in              <- File to include non python files  
+├── pyproject.toml           <- setup file
+├── setup.cfg                <- setup file
+├── setup.py                 <- setup file
+└── test.yml                 <- enviromento for testing or packing code
+```
 
 ---------------------------------------------------------------------
 
