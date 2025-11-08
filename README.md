@@ -118,5 +118,3 @@ AUTHOR
 Your Braulio Ceballos
 Email: example@example.com
 GitHub: https://github.com/braulioceb/db_connector
-
-# C:/Users/braul/Documents/miniproyecto/connector_example/env/connector/scripts/activate
