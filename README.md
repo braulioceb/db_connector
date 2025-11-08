@@ -40,9 +40,9 @@ db-connector/
 
 INSTALLATION
 ------------
-You can install it using pip and the artifact:
+You can install it using pip with the proper python enviroment activate and the artifact from this repository:
     git clone https://github.com/yourusername/mysql-connector-pyodbc.git
-    cd ./dist/db-connector
+    cd ./dist/db-connector    
     pip install db-connector.tar.gz
 
 ---------------------------------------------------------------------
@@ -57,7 +57,7 @@ We can use the notebook 'test/test_connector.ipynb' to test the connection code 
 RUNNING TESTS
 -------------
 
-We can use the notebook 'test/test_connector.ipynb' to test the connection code trough .env file.
+We can use the notebook 'test/test_connector.ipynb' to test the connection code trough .env file. The .env file contains the connection info.
 
 ---------------------------------------------------------------------
 
@@ -69,11 +69,20 @@ REQUIREMENTS
 - python-dotenv
 - MySQL 
 - ODBC driver installed on your system
-
+- build
+- jupyterlab
 ---------------------------------------------------------------------
 
 DEVELOPMENT SETUP
 -----------------
+For packing:
+    you need to install build library and run: 
+        python -m build 
+    together with the corresponding distribution's details:
+        pyproyect.toml
+        setup.py
+        setup.cfg
+
 For local development:
 
     # Create virtual environment
@@ -82,6 +91,8 @@ For local development:
 
     # Install dependencies
     pip install -r test.yml
+
+with the local enviroment you can prove the library distribution.
 
 ---------------------------------------------------------------------
 

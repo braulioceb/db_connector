@@ -9,5 +9,5 @@ db_connector.egg-info/SOURCES.txt
 db_connector.egg-info/dependency_links.txt
 db_connector.egg-info/requires.txt
 db_connector.egg-info/top_level.txt
-src/db-connector/__init__.py
-src/db-connector/connector.py
+src/db_connector/__init__.py
+src/db_connector/connector.py
