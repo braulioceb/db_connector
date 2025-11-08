@@ -36,7 +36,7 @@ db-connector/
 ├── pyproject.toml           <- setup file
 ├── setup.cfg                <- setup file
 ├── setup.py                 <- setup file
-└── test.yml                 <- enviromento for testing or packing code
+└── test.yml                 <- enviroment for testing or packing code
 ```
 
 ---------------------------------------------------------------------
@@ -80,8 +80,11 @@ DEVELOPMENT SETUP
 -----------------
 For packing:
     you need to install build library and run: 
+
         python -m build 
+    
     together with the corresponding distribution's details:
+    
         pyproyect.toml
         setup.py
         setup.cfg
@@ -89,10 +92,12 @@ For packing:
 For local development:
 
     # Create virtual environment
+    
     python -m venv venv
     source venv/bin/activate   (On Windows: venv\Scripts\activate)
 
     # Install dependencies
+    
     pip install -r test.yml
 
 with the local enviroment you can prove the library distribution.
