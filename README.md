@@ -43,11 +43,10 @@ db-connector/
 
 INSTALLATION
 ------------
-
-# You can install it using pip with the proper python enviroment activate and the artifact from this repository:
-    git clone https://github.com/yourusername/mysql-connector-pyodbc.git
-    cd ./dist/db-connector    
-    pip install db-connector.tar.gz
+    # You can install it using pip with the proper python enviroment activate and the artifact from this repository:
+        git clone https://github.com/yourusername/mysql-connector-pyodbc.git
+        cd ./dist/db-connector    
+        pip install db-connector.tar.gz
 
 ---------------------------------------------------------------------
 
