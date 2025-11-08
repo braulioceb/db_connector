@@ -115,6 +115,8 @@ See the LICENSE file for details.
 
 AUTHOR
 ------
-Your Braulio Ceballos
+Author: Braulio Ceballos 
+
 Email: example@example.com
-GitHub: https://github.com/braulioceb/db_connector
+
+GitHub: https://github.com/braulioceb/db_connector 
