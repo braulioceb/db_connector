@@ -43,7 +43,8 @@ db-connector/
 
 INSTALLATION
 ------------
-You can install it using pip with the proper python enviroment activate and the artifact from this repository:
+
+# You can install it using pip with the proper python enviroment activate and the artifact from this repository:
     git clone https://github.com/yourusername/mysql-connector-pyodbc.git
     cd ./dist/db-connector    
     pip install db-connector.tar.gz
@@ -73,21 +74,23 @@ REQUIREMENTS
 - MySQL 
 - ODBC driver installed on your system
 - build
-- jupyterlab
+- jupyter lab
 ---------------------------------------------------------------------
 
 DEVELOPMENT SETUP
 -----------------
 For packing:
-    you need to install build library and run: 
+    
+    # you need to install build library and run: 
 
         python -m build 
     
-    together with the corresponding distribution's details:
+    # together with the corresponding distribution's details:
     
         pyproyect.toml
         setup.py
         setup.cfg
+
 
 For local development:
 
