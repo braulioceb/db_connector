@@ -57,9 +57,9 @@ class Connector:
             self.conn.close()
             self.is_connected = False
             self.conn = None
-            print('Connection closed')
+            return 'Connection closed'
         else:
-            print('No active connection to close')
+            return 'No active connection to close'
     
     def get_connection(self):
         '''Return the connection to the database.'''
@@ -70,7 +70,34 @@ class ConnectionManager:
     def __init__(self, path_env):
         self.connector = Connector(path_env) 
     
-    def execute_query(self, query):
+    
+    def execute(self, query):
+        '''Generic function to execute a query.'''
+
+        conn = self.connector.get_connection()
+
+        if not conn: 
+            conn = self.connector.open_connection()
+        
+        try:
+            cursor = conn.cursor()
+            cursor.execute(query)
+            cursor.commit()
+            return {
+                'status': 'success', 
+                'info' : 'Sucessful execution', 
+                'query': f'{query}'} 
+        except Exception as e:
+            return {
+                'status': 'error', 
+                'error' : f'{e}', 
+                'query': f'{query}'
+            }
+        finally:
+            cursor.close()
+            self.connector.close_connection()
+    
+    def get_df(self, query):
         '''Generic function to execute a query.'''
 
         conn = self.connector.get_connection()
@@ -100,42 +127,54 @@ class ConnectionManager:
         finally:
             cursor.close()
             self.connector.close_connection()
-    
-    def df_mysql(self, df, path, schema, table, sep=',', backup=True):
+
+    def load_df(self, df, path, schema, table, sep=',', backup=True):
         '''Allow to load a dataframe in Mysql through a csv file that can be save. This code ignore the first line of the csv file to be load.'''
 
+        conn = self.connector.get_connection()
+
+        if not conn: 
+            conn = self.connector.open_connection()
+        
         if df.empty:
             return {'status': 'error', 'info': 'DataFrame is empty.'}
     
         try:
+            conn = self.connector.get_connection()
             df.to_csv(path, index=False)
 
-            query_load = f"""LOAD DATA LOCAL INFILE {path}
+            query_load = f"""LOAD DATA LOCAL INFILE '{path}'
                 INTO TABLE {schema}.{table}
                 FIELDS TERMINATED BY '{sep}'
                 LINES TERMINATED BY '\n'
                 IGNORE 1 LINES;"""
-            
-            load_status = self.execute_query(query_load)
+            cursor = conn.cursor()
+            cursor.execute(query_load)
+            cursor.commit()
+            if backup == False:
+                try:
+                    os.remove(path)
+                    return {
+                        'status':'success',
+                        'info': f'The info was successfully loaded in the table: {schema}.{table}. The file: {path} was remove.',
+                        'query': query_load
+                    }
+                except Exception as e:
+                    return {
+                        'status':'error',
+                        'info': f'Error while cleaning the info: {path}',
+                        'error': f'{e}' 
+                    }
+            return {
+                'status':'success',
+                'info': f'Info load in table {schema}.{table}',
+                'error': None,
+                'file': path if backup else None
+            }
         except Exception as e:
             return {
                 'status':'error',
                 'info': f'Error while loading the info in the table: {schema}.{table}',
                 'error': f'{e}',
                 'file': path if backup else None
-            }
-        
-        try:
-            if load_status['status'] == 'sucess' and backup == False:
-                    os.remove(path)
-            return {
-                'status':'success',
-                'info': f'The info was successfully loaded in the table: {schema}.{table}',
-                'query': query_load
-            }
-        except Exception as e:
-            return {
-                'status':'error',
-                'info': f'Error while cleaning the info: {path}',
-                'error': f'{e}' 
             }
