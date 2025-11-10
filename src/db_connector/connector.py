@@ -132,6 +132,7 @@ class ConnectionManager:
         '''Allow to load a dataframe in Mysql through a csv file that can be save. This code ignore the first line of the csv file to be load.'''
 
         conn = self.connector.get_connection()
+        warnings = []
 
         if not conn: 
             conn = self.connector.open_connection()
@@ -150,25 +151,38 @@ class ConnectionManager:
                 IGNORE 1 LINES;"""
             cursor = conn.cursor()
             cursor.execute(query_load)
+            # warnings 
+            cursor.execute("SHOW WARNINGS;")
+            warnings = cursor.fetchall()
+            for w in warnings:
+                warnings.append(w)
+            if len(warnings > 0):
+                print('check warnings')
+            
             cursor.commit()
+            
+            # backup
             if backup == False:
                 try:
                     os.remove(path)
                     return {
                         'status':'success',
                         'info': f'The info was successfully loaded in the table: {schema}.{table}. The file: {path} was remove.',
-                        'query': query_load
+                        'query': query_load,
+                        'warning': warnings
                     }
                 except Exception as e:
                     return {
                         'status':'error',
                         'info': f'Error while cleaning the info: {path}',
-                        'error': f'{e}' 
+                        'error': f'{e}',
+                        'warning': warnings
                     }
             return {
                 'status':'success',
                 'info': f'Info load in table {schema}.{table}',
                 'error': None,
+                'warning': warnings,
                 'file': path if backup else None
             }
         except Exception as e:
@@ -176,7 +190,6 @@ class ConnectionManager:
                 'status':'error',
                 'info': f'Error while loading the info in the table: {schema}.{table}',
                 'error': f'{e}',
+                'warning': warnings,
                 'file': path if backup else None
             }
-        except Warning as w:
-            print("Warning:", w)
