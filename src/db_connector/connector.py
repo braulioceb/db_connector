@@ -132,7 +132,6 @@ class ConnectionManager:
         '''Allow to load a dataframe in Mysql through a csv file that can be save. This code ignore the first line of the csv file to be load.'''
 
         conn = self.connector.get_connection()
-        warnings = []
 
         if not conn: 
             conn = self.connector.open_connection()
@@ -154,9 +153,7 @@ class ConnectionManager:
             # warnings 
             cursor.execute("SHOW WARNINGS;")
             warnings = cursor.fetchall()
-            for w in warnings:
-                warnings.append(w)
-            if len(warnings > 0):
+            if len(warnings) > 0:
                 print('check warnings')
             
             cursor.commit()
