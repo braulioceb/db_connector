@@ -15,7 +15,7 @@ class Connector:
         self.user = self.config['USER']
         self.port = self.config['PORT']
         self.pwd = None
-        self.data_infile = True
+        self.data_infile = 1
         self.conx = None
         self.is_connected = False
         self.request_pwd()
