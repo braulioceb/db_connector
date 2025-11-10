@@ -178,3 +178,5 @@ class ConnectionManager:
                 'error': f'{e}',
                 'file': path if backup else None
             }
+        except Warning as w:
+            print("Warning:", w)
