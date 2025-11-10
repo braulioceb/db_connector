@@ -44,7 +44,6 @@ class Connector:
                                 f'PWD={self.pwd};' \
                                 f'ENABLE_LOCAL_INFILE={self.data_infile}'
             connection = pyodbc.connect(connection_string)
-            print('connection succefully created')
             self.conn = connection
             self.is_connected = True
             return self.conn
