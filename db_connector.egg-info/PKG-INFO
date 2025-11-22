@@ -1,6 +1,6 @@
 Metadata-Version: 2.4
 Name: db_connector
-Version: 1.0.0
+Version: 2.0.0
 Summary: Example of package with python
 Author-email: Example Name <example@example.com>
 Project-URL: Home-page, https://github.com/
@@ -35,29 +35,32 @@ PROJECT STRUCTURE
 -----------------
 ```
 db-connector/
-├── src/
-│    ├── db-connector/
-│    │   ├── __init__.py
-│    └────── connector.py
-├── test/
-│   ├── .env
-│   └── test_connector.py
-├── LICENSE
-├── README.md
-├── MANIFEST.in
-├── pyproject.toml
-├── setup.cfg
-├── setup.py
-└── test.yml
+├── db_connector.egg-info    <- Distribution's Metada   
+├── dist                     <- Contains distributions files (.tar.gz)
+├── src/                     <- code sources
+│    ├── db-connector/       <- packaged code
+│    │   ├── __init__.py     <- Configuration file for recognizing the folder as a module
+│    └────── connector.py    <- python code
+├── test/                    <- test folder 
+│   ├── .env                 <- enviroment configuration 
+│   └── test_connector.py    <- test notebook
+├── LICENSE                  <- license example
+├── README.md                <- General repository documentation 
+├── MANIFEST.in              <- File to include non python files  
+├── pyproject.toml           <- setup file
+├── setup.cfg                <- setup file
+├── setup.py                 <- setup file
+└── test.yml                 <- enviroment for testing or packing code
+```
 
 ---------------------------------------------------------------------
 
 INSTALLATION
 ------------
-You can install it using pip and the artifact:
-    git clone https://github.com/yourusername/mysql-connector-pyodbc.git
-    cd ./dist/db-connector
-    pip install db-connector.tar.gz
+    # You can install it using pip with the proper python enviroment activate and the artifact from this repository:
+        git clone https://github.com/yourusername/mysql-connector-pyodbc.git
+        cd ./dist/db-connector    
+        pip install db-connector.tar.gz
 
 ---------------------------------------------------------------------
 
@@ -71,7 +74,7 @@ We can use the notebook 'test/test_connector.ipynb' to test the connection code 
 RUNNING TESTS
 -------------
 
-We can use the notebook 'test/test_connector.ipynb' to test the connection code trough .env file.
+We can use the notebook 'test/test_connector.ipynb' to test the connection code trough .env file. The .env file contains the connection info.
 
 ---------------------------------------------------------------------
 
@@ -83,19 +86,37 @@ REQUIREMENTS
 - python-dotenv
 - MySQL 
 - ODBC driver installed on your system
-
+- build
+- jupyter lab
 ---------------------------------------------------------------------
 
 DEVELOPMENT SETUP
 -----------------
+For packing:
+    
+    # you need to install build library and run: 
+
+        python -m build 
+    
+    # together with the corresponding distribution's details:
+    
+        pyproyect.toml
+        setup.py
+        setup.cfg
+
+
 For local development:
 
     # Create virtual environment
+    
     python -m venv venv
     source venv/bin/activate   (On Windows: venv\Scripts\activate)
 
     # Install dependencies
+    
     pip install -r test.yml
+
+with the local enviroment you can prove the library distribution.
 
 ---------------------------------------------------------------------
 
@@ -108,8 +129,8 @@ See the LICENSE file for details.
 
 AUTHOR
 ------
-Your Braulio Ceballos
-Email: example@example.com
-GitHub: https://github.com/braulioceb/db_connector
+Author: Braulio Ceballos 
 
-# C:/Users/braul/Documents/miniproyecto/connector_example/env/connector/scripts/activate
+Email: example@example.com
+
+GitHub: https://github.com/braulioceb/db_connector 

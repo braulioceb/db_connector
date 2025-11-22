@@ -48,6 +48,9 @@ INSTALLATION
         cd ./dist/db-connector    
         pip install db-connector.tar.gz
 
+    # Ypu can also install it using the pip command: 
+        pip install git+https://github.com/braulioceb/db_connector@db-connector-v2
+
 ---------------------------------------------------------------------
 
 USAGE EXAMPLE
